@@ -15,33 +15,50 @@ No test framework is configured.
 
 ## Architecture
 
-**Stack:** React 19 + Three.js + Vite. No TypeScript, no component library, no routing, no backend — purely client-side SPA.
+**Stack:** React 19 + Three.js + D3 + Vite. No TypeScript, no routing, no backend. Purely client-side SPA.
 
-**Entry point:** `src/App.jsx` → renders `src/components/PlumbLineObservatory.jsx`, which is the entire application in a single large component file.
+**Entry point:** `src/App.jsx` renders `src/components/PlumbLineObservatory.jsx`, which holds view state. The Walls view is the default and loads eagerly. Force graph, Radar, Timeline and Sphere lazy-load from `src/components/views/`.
 
-### PlumbLineObservatory.jsx
+- `src/constants/nodes.js`: the analysed cases (`NODES`)
+- `src/constants/data.js`: `MANIPULATION_TYPES`, `BIBLICAL_PRINCIPLES`, `TRIBES`, `SCORE_STATUS`, `VIEW_MODES`
+- `src/lib/wall.js`: wall geometry and score helpers shared by SVG and canvas (`leanDeg`, `bricksFor`, `displayTotal`, `verdictWord`)
+- `src/lib/verdictCard.js`: draws the 1200x630 PNG verdict card and face-off card on a canvas
+- `src/components/Wall.jsx`: one case as a leaning SVG wall. Five courses, Process at the base
+- `src/components/views/SkylineView.jsx`: the Walls view, master plumb line and opening sequence
+- `src/components/FaceOff.jsx`: overlay for two nodes linked by `pairedWith`
+- `src/hooks/useNodeData.js`: filtering, and edges built from shared manipulation types or biblical principles
+- `src/components/Sidebar.jsx`, `NodeDetailPanel.jsx`, `ViewSwitcher.jsx`: UI overlays
 
-Everything lives here: data definitions, 3D rendering, state management, and all UI. Key sections:
+## Visual language
 
-- **Static data** at the top of the file: `NODES` (13 discourse analysis cases), `TRIBES` (RIGHT/LEFT/RELIGION/GEOPOLITICS color mapping), `MANIPULATION_TYPES`, `BIBLICAL_PRINCIPLES`
-- **Edges** built dynamically from shared manipulation types and biblical principles between nodes
-- **Three.js canvas** rendered imperatively via `useEffect` with `useRef` — not via React-Three-Fiber. The canvas handles: force-directed node positioning on a sphere (golden spiral), star field, glow spheres, halo rings, connecting lines, mouse drag/zoom/click/hover
-- **React state**: `selectedNode`, `hoveredId`, `activeFilters`, `loaded`
-- **UI overlays** rendered as React JSX over the canvas: header, left sidebar (filters), right panel (node details), hover tooltip
+The wall and the plumb line (Amos 7:7-8) are the identity. Keep new visuals inside that image.
 
-### Styling
+- A wall leans in proportion to its total score: 25/25 stands true, 5/25 leans 22 degrees
+- Brick colour per course: sound (4 to 5), weathered (3), failing (1 to 2). Hollow bricks mean legacy data
+- Skin is ink and parchment: Fraunces (display), Newsreader (body), IBM Plex Mono (labels). Colours are CSS variables in `src/index.css`. Do not hard-code dashboard blues
+- All motion respects `prefers-reduced-motion`
 
-All styles are inline React `style` props — no CSS modules, no Tailwind. Global styles in `src/index.css` (dark background, full-viewport body). `src/App.css` is minimal.
+Styling is inline `style` props plus CSS variables in `src/index.css`.
 
-### Data Model
+## Data model
 
 Each node has:
-- `manipulation[]` — array of manipulation pattern keys (AFAFF, MOTIVE, SCALE, URGENCY, ASYM, CATEGORY, FLUENCY)
-- `biblical[]` — array of biblical principle keys (IMAGO, PROPHETIC, STRUCTURAL, LIBERTY, JUBILEE, GREAT, GER)
-- `plumb{}` — scores 1–5 for: process, locus, uplift, means, blueprint
-- `tribe` — one of the four tribe keys (determines node color)
+- `tribe`: RIGHT, LEFT, RELIGION or GEOPOLITICS (sets node colour)
+- `manipulation[]`: keys from `MANIPULATION_TYPES`. The ten `core: true` keys are the framework's named patterns (AFAFF, SCALE, MOTIVE, TRIBAL, BINARY, AFFECTIVE, PRECEDENT, UNFALSIFIABLE, MONOCAUSAL, IDENTITY). URGENCY, ASYM, CATEGORY and FLUENCY are supplementary
+- `biblical[]`: keys from `BIBLICAL_PRINCIPLES`. GREAT means Great Controversy
+- `plumb{}`: 1 to 5 for process, locus, uplift, means, blueprint. All views assume this scale
+- `plumbRaw` (optional): original scores when the analysis used /10. Convert with `plumb10()` in nodes.js
+- `scoreStatus`: `recorded` (scores copied from the analysis), `derived` (assigned from the written verdict) or `legacy` (seed data, sources unverified). Missing means legacy
+- `date` + `dateBasis`: `content` (publication date) or `analysed` (date it was scored)
+- `pairedWith` (optional): id of the other side in a scored debate. Score each debater as their own node
+- `sourceChat`, `source`, `url`, `verdict`, `description`
 
-Edges are computed at render time — two nodes are connected if they share at least one manipulation type or biblical principle.
+## Adding an analysis
+
+1. Copy the five PLUMB scores exactly if the analysis gave them, and set `scoreStatus: "recorded"`
+2. If it only gave a written verdict, set `scoreStatus: "derived"` so the panel flags it
+3. Never invent a URL. Use `url: null` when there is no verified link
+4. Keep the tribe balance honest. The framework holds every side to the same line
 
 ## Deployment
 

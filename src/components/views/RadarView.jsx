@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import * as d3 from "d3";
 import { TRIBES } from "../../constants/data";
 
@@ -33,8 +33,8 @@ export function RadarView({ nodes, selectedNode, compareNode, onNodeClick, onCom
   const getInterpretation = (node) => {
     if (!node) return null;
     const scores = node.plumb;
-    const high = Object.entries(scores).filter(([k, v]) => v >= 4).map(([k]) => k);
-    const low = Object.entries(scores).filter(([k, v]) => v <= 2).map(([k]) => k);
+    const high = Object.entries(scores).filter(([, v]) => v >= 4).map(([k]) => k);
+    const low = Object.entries(scores).filter(([, v]) => v <= 2).map(([k]) => k);
     
     return {
       strength: high.length > 0 ? `Heavy emphasis on ${high.join(" & ")}.` : "Balanced structural approach.",
@@ -86,7 +86,7 @@ export function RadarView({ nodes, selectedNode, compareNode, onNodeClick, onCom
                   fontFamily="var(--font-display)"
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  style={{ textTransform: "uppercase", letterSpacing: "0.1em" }}
+                  style={{ textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.1em" }}
                 >
                   {axis.label}
                 </text>
@@ -155,7 +155,7 @@ export function RadarView({ nodes, selectedNode, compareNode, onNodeClick, onCom
       <div style={{ width: 340, display: "flex", flexDirection: "column", gap: 24 }}>
         {/* Selection / Comparison Controls */}
         <div style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: 12, padding: 20 }}>
-          <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>
+          <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.1em", marginBottom: 12 }}>
             Fingerprint Comparison
           </div>
           
@@ -186,7 +186,7 @@ export function RadarView({ nodes, selectedNode, compareNode, onNodeClick, onCom
         {/* Interpretation */}
         {selectedNode && (
           <div style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", borderRadius: 12, padding: 20 }}>
-            <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>
+            <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.1em", marginBottom: 12 }}>
               Structural Interpretation
             </div>
             <div style={{ fontSize: 13, color: "var(--text-primary)", lineHeight: 1.5, marginBottom: 12 }}>
@@ -201,7 +201,7 @@ export function RadarView({ nodes, selectedNode, compareNode, onNodeClick, onCom
         {/* Manipulation Tag Cloud (Placeholder for now) */}
         {selectedNode && (
           <div style={{ background: "var(--bg-canvas)", border: "1px dashed var(--border)", borderRadius: 12, padding: 20 }}>
-             <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 12 }}>
+             <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.1em", marginBottom: 12 }}>
               Manipulation Intensity
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
