@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import * as d3 from "d3";
 import { TRIBES } from "../../constants/data";
 
@@ -33,8 +33,8 @@ export function RadarView({ nodes, selectedNode, compareNode, onNodeClick, onCom
   const getInterpretation = (node) => {
     if (!node) return null;
     const scores = node.plumb;
-    const high = Object.entries(scores).filter(([k, v]) => v >= 4).map(([k]) => k);
-    const low = Object.entries(scores).filter(([k, v]) => v <= 2).map(([k]) => k);
+    const high = Object.entries(scores).filter(([, v]) => v >= 4).map(([k]) => k);
+    const low = Object.entries(scores).filter(([, v]) => v <= 2).map(([k]) => k);
     
     return {
       strength: high.length > 0 ? `Heavy emphasis on ${high.join(" & ")}.` : "Balanced structural approach.",

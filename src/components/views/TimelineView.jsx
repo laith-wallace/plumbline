@@ -104,7 +104,7 @@ export function TimelineView({ nodes, selectedNode, onNodeClick, onNodeHover, ho
       .text(d => d.label);
 
     // Axes
-    const xAxis = d3.axisBottom(xScale).ticks(d3.timeMonth.every(1)).tickFormat(d3.timeFormat("%b %y"));
+    const xAxis = d3.axisBottom(xScale).ticks(8).tickFormat(d3.timeFormat("%b %Y"));
     const yAxis = d3.axisLeft(yScale).ticks(5).tickFormat(d => `L${d}`);
 
     g.append("g")

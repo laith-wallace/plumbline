@@ -11,6 +11,16 @@ The Observatory now supports four distinct analytical views to surface structura
 - **Radar Fingerprint (3)**: Structural comparison of node profiles.
 - **Timeline Scrubber (4)**: Historical context and discourse frequency.
 
+## The archive
+
+22 analysed cases, drawn from Plumb Line analyses. Each score is marked:
+
+- **Recorded**: the five PLUMB scores came straight from the analysis
+- **Derived**: scored from the written verdict
+- **Legacy**: first-version seed data, sources still to verify
+
+Debates are scored per side, so each debater is a node linked to their opponent.
+
 ## Keyboard Shortcuts
 
 - `1`-`4`: Switch View Modes

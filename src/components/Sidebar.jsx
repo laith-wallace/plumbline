@@ -29,6 +29,8 @@ export function Sidebar({ activeFilters, onToggle, visibleCount, totalCount, vis
         padding: "20px 18px",
         backdropFilter: "blur(20px)",
         boxShadow: "0 0 40px rgba(0,0,0,0.5)",
+        maxHeight: "calc(100vh - 160px)",
+        overflowY: "auto",
       }}>
         {/* Header & Stats */}
         <div style={{ marginBottom: 18 }}>
