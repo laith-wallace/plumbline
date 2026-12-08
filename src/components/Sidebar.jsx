@@ -23,7 +23,7 @@ export function Sidebar({ activeFilters, onToggle, visibleCount, totalCount, vis
       zIndex: 100,
     }}>
       <div style={{
-        background: "rgba(10,10,20,0.95)",
+        background: "rgba(28,24,18,0.95)",
         border: "1px solid var(--border)",
         borderRadius: 14,
         padding: "20px 18px",
@@ -35,7 +35,7 @@ export function Sidebar({ activeFilters, onToggle, visibleCount, totalCount, vis
         {/* Header & Stats */}
         <div style={{ marginBottom: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-            <div style={{ fontSize: 10, color: "var(--warning)", textTransform: "uppercase", letterSpacing: "0.14em" }}>Signal Density</div>
+            <div style={{ fontSize: 10, color: "var(--warning)", textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>Signal Density</div>
             <div style={{ fontSize: 11, color: "var(--text-secondary)" }}>{visibleCount}/{totalCount}</div>
           </div>
           
@@ -59,7 +59,7 @@ export function Sidebar({ activeFilters, onToggle, visibleCount, totalCount, vis
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: collapsed ? 0 : 18 }}>
-          <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.14em" }}>Filter Analysis</div>
+          <div style={{ fontSize: 10, color: "var(--text-tertiary)", textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.14em" }}>Filter Analysis</div>
           <button onClick={() => setCollapsed(!collapsed)} style={{
             background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer", fontSize: 14,
           }}>{collapsed ? "▸" : "▾"}</button>
@@ -80,7 +80,7 @@ export function Sidebar({ activeFilters, onToggle, visibleCount, totalCount, vis
 function Section({ title, items, prefix, activeFilters, onToggle }) {
   return (
     <div>
-      <div style={{ fontSize: 9, color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: 8 }}>{title}</div>
+      <div style={{ fontSize: 9, color: "var(--text-tertiary)", textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.14em", marginBottom: 8 }}>{title}</div>
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         {Object.entries(items).map(([key, val]) => {
           const fk = prefix + key;

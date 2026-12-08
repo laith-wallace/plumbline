@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { VIEW_MODES } from "../constants/data";
 
 export function useViewManager() {
-  const [viewMode, setViewMode] = useState(VIEW_MODES.SPHERE);
+  const [viewMode, setViewMode] = useState(VIEW_MODES.WALLS);
   const [selectedNode, setSelectedNode] = useState(null);
   const [hoveredId, setHoveredId] = useState(null);
   const [activeFilters, setActiveFilters] = useState(new Set());

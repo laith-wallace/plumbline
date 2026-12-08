@@ -2,10 +2,11 @@ import React from "react";
 import { VIEW_MODES } from "../constants/data";
 
 const MODES = [
-  { id: VIEW_MODES.SPHERE, label: "3D Sphere", icon: "◉" },
+  { id: VIEW_MODES.WALLS, label: "Walls", icon: "▟" },
   { id: VIEW_MODES.FORCE, label: "2D Network", icon: "⬡" },
   { id: VIEW_MODES.RADAR, label: "Fingerprint", icon: "◎" },
   { id: VIEW_MODES.TIMELINE, label: "Timeline", icon: "▬" },
+  { id: VIEW_MODES.SPHERE, label: "Sphere", icon: "◉" },
 ];
 
 export function ViewSwitcher({ activeMode, setMode }) {
@@ -18,7 +19,7 @@ export function ViewSwitcher({ activeMode, setMode }) {
       zIndex: 1000,
       display: "flex",
       gap: 4,
-      background: "rgba(18, 25, 41, 0.8)",
+      background: "rgba(28, 24, 18, 0.88)",
       backdropFilter: "blur(12px)",
       padding: "4px",
       borderRadius: "12px",
@@ -41,13 +42,13 @@ export function ViewSwitcher({ activeMode, setMode }) {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              fontSize: "13px",
+              fontSize: "12px",
               fontWeight: 500,
-              fontFamily: "var(--font-display)",
+              fontFamily: "var(--font-mono)", letterSpacing: "0.04em",
               transition: "all 0.2s ease",
             }}
           >
-            <span style={{ fontSize: "16px" }}>{m.icon}</span>
+            <span style={{ fontSize: "14px" }}>{m.icon}</span>
             {m.label}
           </button>
         );

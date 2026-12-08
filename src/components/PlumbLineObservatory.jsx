@@ -1,4 +1,4 @@
-import React, { useEffect, lazy, Suspense } from "react";
+import React, { useEffect, useState, lazy, Suspense } from "react";
 import { useViewManager } from "../hooks/useViewManager";
 import { useNodeData } from "../hooks/useNodeData";
 import { VIEW_MODES } from "../constants/data";
@@ -7,6 +7,8 @@ import { VIEW_MODES } from "../constants/data";
 import { ViewSwitcher } from "./ViewSwitcher";
 import { Sidebar } from "./Sidebar";
 import { NodeDetailPanel } from "./NodeDetailPanel";
+import { FaceOff } from "./FaceOff";
+import { SkylineView } from "./views/SkylineView";
 
 // Lazy-loaded Views
 const SphereView = lazy(() => import("./views/SphereView").then(m => ({ default: m.SphereView })));
@@ -35,21 +37,24 @@ export default function PlumbLineObservatory() {
 
   const { visibleNodes, edges, allNodes } = useNodeData(activeFilters);
   const compareNode = allNodes.find(n => n.id === compareNodeId);
+  const [faceOff, setFaceOff] = useState(null);
 
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "1") setViewMode(VIEW_MODES.SPHERE);
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.key === "1") setViewMode(VIEW_MODES.WALLS);
       if (e.key === "2") setViewMode(VIEW_MODES.FORCE);
       if (e.key === "3") setViewMode(VIEW_MODES.RADAR);
       if (e.key === "4") setViewMode(VIEW_MODES.TIMELINE);
-      if (e.key === "Escape") resetView();
+      if (e.key === "5") setViewMode(VIEW_MODES.SPHERE);
+      if (e.key === "Escape") { setFaceOff(null); resetView(); }
       if (e.key === "c" && viewMode === VIEW_MODES.FORCE) setClusterByTribe(prev => !prev);
       if (e.key === "l" && viewMode === VIEW_MODES.FORCE) setShowLabels(prev => !prev);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [viewMode, setViewMode, resetView, setClusterByTribe]);
+  }, [viewMode, setViewMode, resetView, setClusterByTribe, setShowLabels]);
 
   const renderView = () => {
     return (
@@ -57,13 +62,24 @@ export default function PlumbLineObservatory() {
         <div style={{ 
           display: "flex", alignItems: "center", justifyContent: "center", 
           height: "100%", color: "var(--text-tertiary)", fontSize: "10px",
-          textTransform: "uppercase", letterSpacing: "0.2em"
+          textTransform: "uppercase", fontFamily: "var(--font-mono)", letterSpacing: "0.2em"
         }}>
           Initializing Visualization...
         </div>
       }>
         {(() => {
           switch (viewMode) {
+            case VIEW_MODES.WALLS:
+              return (
+                <SkylineView
+                  nodes={visibleNodes}
+                  allNodes={allNodes}
+                  selectedNode={selectedNode}
+                  hoveredId={hoveredId}
+                  onNodeClick={setSelectedNode}
+                  onNodeHover={setHoveredId}
+                />
+              );
             case VIEW_MODES.SPHERE:
               return (
                 <SphereView
@@ -128,7 +144,7 @@ export default function PlumbLineObservatory() {
       <div style={{
         position: "absolute",
         inset: 0,
-        background: "radial-gradient(circle at 50% 50%, rgba(79, 127, 255, 0.05) 0%, transparent 70%)",
+        background: "radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 70%)",
         pointerEvents: "none"
       }} />
 
@@ -142,22 +158,21 @@ export default function PlumbLineObservatory() {
       }}>
         <h1 style={{
           margin: 0,
-          fontSize: "12px",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
+          fontSize: "17px",
+          letterSpacing: "0.01em",
           color: "var(--text-primary)",
-          fontWeight: 400,
-          opacity: 0.8
+          fontWeight: 600
         }}>
           The Plumb Line Observatory
         </h1>
         <div style={{
           fontSize: "9px",
+          fontFamily: "var(--font-mono)",
           color: "var(--text-tertiary)",
           marginTop: "4px",
-          letterSpacing: "0.05em"
+          letterSpacing: "0.14em"
         }}>
-          STRUCTURAL DISCOURSE ANALYSIS v2.0
+          ONE STANDARD · EVERY SIDE
         </div>
       </div>
 
@@ -181,7 +196,10 @@ export default function PlumbLineObservatory() {
       <NodeDetailPanel
         node={selectedNode}
         onClose={() => setSelectedNode(null)}
+        onFaceOff={(a, b) => setFaceOff({ a, b })}
       />
+
+      {faceOff && <FaceOff a={faceOff.a} b={faceOff.b} onClose={() => setFaceOff(null)} />}
 
       {/* Interaction Hints */}
       <div style={{
@@ -197,8 +215,9 @@ export default function PlumbLineObservatory() {
           fontSize: "10px",
           color: "var(--text-tertiary)",
           letterSpacing: "0.1em",
-          textTransform: "uppercase"
+          textTransform: "uppercase", fontFamily: "var(--font-mono)"
         }}>
+          {viewMode === VIEW_MODES.WALLS && "The further the lean, the lower the score · Click a wall"}
           {viewMode === VIEW_MODES.SPHERE && "Drag to rotate · Scroll to zoom · Click to analyze"}
           {viewMode === VIEW_MODES.FORCE && "Drag nodes to organize · 'C' clusters · 'L' labels"}
           {viewMode === VIEW_MODES.RADAR && "Compare structural fingerprints"}

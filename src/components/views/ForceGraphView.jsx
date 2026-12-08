@@ -21,7 +21,7 @@ export function ForceGraphView({ nodes, edges, selectedNode, hoveredId, onNodeCl
       .force("link", d3.forceLink(edges).id(d => d.id).distance(d => 150 / (d.strength || 1)))
       .force("charge", d3.forceManyBody().strength(-400))
       .force("center", d3.forceCenter(width / 2, height / 2))
-      .force("collision", d3.forceCollide().radius(40));
+      .force("collision", d3.forceCollide().radius(46));
 
     simulationRef.current = simulation;
 
@@ -63,7 +63,7 @@ export function ForceGraphView({ nodes, edges, selectedNode, hoveredId, onNodeCl
         .on("end", dragended));
 
     node.append("circle")
-      .attr("r", d => 6 + (d.degree * 2))
+      .attr("r", d => 6 + Math.sqrt(d.degree) * 3)
       .attr("fill", d => TRIBES[d.tribe].color)
       .attr("stroke", "var(--bg-canvas)")
       .attr("stroke-width", 2);
@@ -73,7 +73,7 @@ export function ForceGraphView({ nodes, edges, selectedNode, hoveredId, onNodeCl
       .attr("font-family", "var(--font-display)")
       .attr("font-size", "10px")
       .attr("fill", "var(--text-secondary)")
-      .attr("dy", d => 14 + (d.degree * 2))
+      .attr("dy", d => 18 + Math.sqrt(d.degree) * 3)
       .attr("text-anchor", "middle")
       .style("visibility", showLabels ? "visible" : "hidden")
       .style("pointer-events", "none");

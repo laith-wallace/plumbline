@@ -136,13 +136,14 @@ export const BIBLICAL_PRINCIPLES = {
 };
 
 export const TRIBES = {
-  RIGHT: { label: "Right", color: "#FF6B6B" },
-  LEFT: { label: "Left", color: "#4F7FFF" },
-  RELIGION: { label: "Religion", color: "#C9A84C" },
-  GEOPOLITICS: { label: "Geopolitics", color: "#A67FD4" },
+  RIGHT: { label: "Right", color: "#e0664f" },
+  LEFT: { label: "Left", color: "#6f9bdc" },
+  RELIGION: { label: "Religion", color: "#e3c66b" },
+  GEOPOLITICS: { label: "Geopolitics", color: "#b392d1" },
 };
 
 export const VIEW_MODES = {
+  WALLS: "walls",
   SPHERE: "sphere",
   FORCE: "force",
   RADAR: "radar",
